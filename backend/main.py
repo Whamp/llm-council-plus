@@ -18,10 +18,11 @@ from .settings import get_settings, update_settings, Settings, DEFAULT_COUNCIL_M
 app = FastAPI(title="LLM Council Plus API")
 
 # Enable CORS for local development and network access
-# Allow requests from any hostname on ports 5173 and 3000 (frontend)
+# Allow requests from any hostname on ports 5173, 5174, and 3000 (frontend)
+# Also allow Cloudflare tunnel domain for self-hosting
 app.add_middleware(
     CORSMiddleware,
-    allow_origin_regex=r"http://.*:(5173|3000)",
+    allow_origin_regex=r"https?://(.*:(5173|5174|3000)|council\.hampson\.family|localhost)",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
